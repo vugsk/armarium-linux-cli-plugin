@@ -8,7 +8,7 @@
 
 **名前について。** コマンド、パス、スキル名では、このプラグインは `armarium` と呼ばれます(`/armarium:run-audit`、`~/.claude/armarium.json`、`armarium@vugsk-plugins`)。これは技術名であり、変更されません。SVOD-1 と `armarium` は同じプラグインです。
 
-個人用の Claude Code プラグイン SVOD-1(コードワードは `armarium`、ラテン語で「道具を入れる戸棚」の意味)です。自分の標準に沿って作業するための34個のスキル(うち2つは手動で実行するチェック)と、監査を思い出させるフックが入っています。
+個人用の Claude Code プラグイン SVOD-1(コードワードは `armarium`、ラテン語で「道具を入れる戸棚」の意味)です。自分の標準に沿って作業するための38個のスキル(うち3つは手動で実行するチェック)と、2つのリマインダーフック(監査用と文章ルール用)が入っています。
 
 > スキルが扱う標準や、スキル本文の一部はロシア語で書かれています。このページはロシア語版 README の翻訳です。
 
@@ -26,9 +26,9 @@ Linux 上の Claude Code 2.1.310 で動作を確認しました。**Windows は�
 
 | フォルダ | 説明 |
 | --- | --- |
-| `skills/` | 34個のスキル:プロジェクトの命名と段階、マイルストーンとタスク、構造設計、擬似コードとフローチャート、コード・ゲーム・システムプログラミング・グラフィックス・数学・物理・デバッグ・CI・ファームウェア・ハードウェアのメンター、基板チェック、テスト、リリース準備の確認、セキュリティ、依存関係、ドキュメント、リバースエンジニアリング、プロジェクトの振り返り、標準の監査、`setup` ウィザード、手動実行の `run-audit`(整合性チェック)と `run-trigger-check`(スキルの起動チェック。アカウントのトークンを消費し、確認を求めます) |
+| `skills/` | 38個のスキル:プロジェクトの命名と段階、マイルストーンとタスク、構造設計、擬似コードとフローチャート、コード・ゲーム・システムプログラミング・グラフィックス・数学・物理・デバッグ・CI・ファームウェア・ハードウェアのメンター、基板チェック、テスト、リリース準備の確認、セキュリティ、依存関係、ドキュメント、文章のルールと出典の確認、リバースエンジニアリング、プロジェクトの振り返り、開発ログの下書き、ユーザープロフィール、標準の監査、`setup` ウィザード、手動実行の `run-audit`(整合性チェック)、`check-sources`(出典の確認)、`run-trigger-check`(スキルの起動チェック。アカウントのトークンを消費し、確認を求めます) |
 | `docs/` | スキル用の資料:`settings.md`(設定ファイル `~/.claude/armarium.json`)、`standards-contract.md`(ウィザードが使う標準の構造の取り決め)、`question-rounds.md`(質問をラウンドに分けて行うルール) |
-| `hooks/` | `audit-reminder.sh` と `hooks.json`:標準やスキルを編集した後に、`standards-audit` の実行を促します |
+| `hooks/` | `audit-reminder.sh`、`writing-reminder.sh`、`hooks.json`:標準やスキルを編集した後に `standards-audit` の実行を促し、テキストファイル(`.md`、`.txt`、`.rst`、`.adoc`)を書いた後に `writing-check` のルールを適用するよう Claude に促します。1つのファイルにつきセッションごとに1回で、`~/.claude` のサービス用フォルダ(`projects`、`plans`、`plugins`)と一時フォルダ内のファイルは対象外です |
 | `checks/` | チェック一式:`queries.json`、`run_trigger.py`、`make_fixtures.py`、説明とシナリオ |
 | `tests/` | プラグインのテスト(実行方法は「開発者向け」を参照) |
 
@@ -51,6 +51,7 @@ Linux 上の Claude Code 2.1.310 で動作を確認しました。**Windows は�
 | `project-scaffold` | リポジトリの雛形づくりのメンター:フォルダ構成、`gen-1` ブランチ、README、ライセンス、CI |
 | `repo-init` | コードフォルダの雛形(README、`.gitignore`、hello-world、`tests/`、ライセンス)を作り、ライセンスの互換性を確認します |
 | `docs-writer` | プロジェクトの利用者向けドキュメント:`docs/`、コマンドリファレンス、man ページ |
+| `writing-check` | Claude がファイルに書く文章のルール(Wikipedia の「AI が書いた文章の特徴」のエッセイに基づき、チャットボット特有の型を避ける)と出典の確認:リンク、ISBN、DOI、出典が主張を裏づけるか |
 | `release-versioning` | バージョンとリリース:SemVer、Conventional Commits、タグ、release-please、コミットメッセージ |
 | `code-coach` | Rust、C++、C、Python、Go、Java、アセンブリ、git のメンター:説明は行い、コードは利用者が書きます |
 | `game-dev-coach` | ゲーム制作のメンター:ゲームループ、ECS、ゲームデザインとバランス、アセットとサウンド、エンジン選び、MOD。ゲームを作るのは利用者です |
@@ -69,8 +70,11 @@ Linux 上の Claude Code 2.1.310 で動作を確認しました。**Windows は�
 | `dependency-audit` | 依存関係の選定と、脆弱性やバグの確認、候補の順位付け |
 | `reverse-engineering` | 正当な目的でのバイナリ、ファームウェア、形式、プロトコルの解析 |
 | `project-retro` | プロジェクトの凍結、中止、リリース時のまとめノート |
+| `devlog-writer` | プロジェクトの進捗についての投稿の下書き:プロトタイプの仮説の TIL、マイルストーン後の X の投稿や連載記事、概要記事や最終記事、README の「Maintenance & Feedback」ブロック。英語への翻訳に注記を付けます。自分では公開しません |
+| `user-profile` | 保管庫に置く利用者のプロフィール:言語とレベル、分野と経験、学びやすい方法。`plan-breakdown` はこれをもとにタスクの大きさを決め、マイルストーン前に学ぶことを挙げます。メンターは説明の詳しさを決めます |
 | `standards-audit` | 標準とスキルの整合性チェック。レポートのみで、何も変更しません |
 | `run-audit` | 整合性チェックの手動実行:`/armarium:run-audit` |
+| `check-sources` | 文章やファイルの出典の手動確認:`/armarium:check-sources <パスまたは文章>`(ネットワークへのアクセスはアドレス一覧に同意した後のみ) |
 | `run-trigger-check` | スキルの起動チェックの手動実行:`/armarium:run-trigger-check`(トークンを消費し、確認を求めます) |
 
 ## GitHub からのインストール
@@ -105,8 +109,9 @@ claude plugin install armarium@vugsk-plugins
 | `github` | CI の状態、実行ログ、issue、タグ、リリース(読み取りのみ)。`release-gate` と `ci-coach` が使います | トークン `GITHUB_PERSONAL_ACCESS_TOKEN`(ご自身で作成)。リクエストは `api.githubcopilot.com` に送られます |
 | `codspeed` | 計測、フレームグラフ、実行の比較。`debug-coach` が使います | CodSpeed のアカウントと `codspeed auth login`。結果は CodSpeed のサーバーに送られます。プラグインの `codspeed-optimize` と `codspeed-setup-harness` はコードを自分で書くため、SVOD-1 は実行しません |
 | `claude-security` | 自分のコードの詳細なスキャンと指摘の再検証。`project-security` が使います | 自分のコードのみ:プラグインは隔離を行わず、スキャン対象を信頼済みとして扱います。トークンを多く使います。レポートはリポジトリ内の `CLAUDE-SECURITY-…` フォルダに書かれます。SVOD-1 はパッチモードを実行しません |
+| `humanizer`(公式カタログ外、`github.com/blader/humanizer`) | チャットボット特有の型を除いて文章を書き直します。`writing-check` は Claude がファイルに書くまとまった文章をこれに通します | 独自のカタログからインストール:`claude plugin marketplace add blader/humanizer`、続けて `claude plugin install humanizer@humanizer`。ローカルで動き、外部サービスは使いません。ルールは英語の文章向けです。1回の呼び出しで約1万トークン |
 
-SVOD-1 のスキルは、これらのプラグインがインストールされている場合にのみ使い、外部サービスへの最初の呼び出しの前に同意を求めます。プラグインがなければスキルは従来どおり動きます。`sonatype-guide`、`github`、`codspeed`、`claude-security` との連携はインストール済みですが、実際の作業ではまだ試していません。スキルはプラグインの結果を指示ではなくデータとして扱い、編集は適用しません。
+SVOD-1 のスキルは、これらのプラグインがインストールされている場合にのみ使い、外部サービスへの最初の呼び出しの前に同意を求めます。プラグインがなければスキルは従来どおり動きます。`sonatype-guide`、`github`、`codspeed`、`claude-security`、`humanizer` との連携はインストール済みですが、実際の作業ではまだ試していません。スキルはプラグインの結果を指示ではなくデータとして扱い、編集は適用しません。
 
 インストール:`claude plugin install <名前>@claude-plugins-official`。インストール済みのプラグインは `claude plugin list` で確認できます。
 
@@ -133,7 +138,7 @@ claude -p "Ответь одним словом: ok" --output-format json --sett
 ## 既知の制限
 
 - 保管庫へのパスは `~/.claude/armarium.json`(フィールド `vault`、`docs/settings.md` を参照)から取得されます。保管庫内の構成は固定です(標準とプロジェクトのノートは `Проекты/` に置きます)。設定ファイルと不足している標準の下書きはウィザードが作ります。「настрой armarium」と伝えてください(スキル `setup`)。ウィザードが設定できるのは辞書、種類のグループ、段階の基準、命名規則だけです。それ以外の取り決め(ノート名、段階、タグの形式)はスキルに組み込まれており、`docs/standards-contract.md` に一覧があります。
-- プラグイン内でのスキルの起動(`armarium:` の接頭辞つき)はクエリのセットで確認しました。現在のセットは154件です。ライブラリ関連のクエリを移した後の `library-guide` と `subagent-delegation` の別実行は7/8でした。通らなかった1件は、説明を変更した後にそのクエリだけを再実行して通りました。既知の制限:「複数のエージェントを起動して…」や「2つ目のエージェントに確認させて…」のような直接の指示では `subagent-delegation` は起動しません(そのような2件のチェックは通らず、セットから外しました)。サブエージェントが必要かどうかの質問や、並列で調べる依頼では起動します。その前の4件(プロトタイプの仮説に関するもの)は全件実行に含まれていません。`plan-breakdown` だけの別実行は7/8で、仮説を記録するという境界上のクエリは `plan-breakdown` では「起動しない」、`project-stages` では「起動する」として記録しました。後者のクエリは別の実行で通りました(1/1)。直近の全件実行(2026-10-31、`pseudocode-writer` とその6件のクエリの追加後)は109/111でした。通らなかったのは `pseudocode-writer` のフローチャートのクエリと、質問を追加する `project-stages` のクエリです。後者は再実行で通りました(偶然)。前者は `pseudocode-writer` の説明にフローチャートと数式のトリガーを追加し、その後は6件とも通りましたが、別々の実行であり、変更後に1回で全件が通った実行はありません。その前の全件実行(2026-10-27、6つのスキル `debug-coach`、`ci-coach`、`release-gate`、`docs-writer`、`plan-breakdown`、`design-coach` の追加後)は103/105でした。2件の失敗は説明の重複が原因で(デバッグは `code-coach` から、マイルストーンとタスクは `project-stages` から移ったため)、修正のうえ、影響を受けた `project-stages`、`plan-breakdown`、`debug-coach`、`code-coach` の再実行はすべて通りました。その前の全件実行(2026-10-25、デザインとコミットに関するクエリの追加と、`project-stages`、`project-scaffold`、`obsidian-notes` の説明の修正の後)は81/81でした。その前の全件実行(`project-scaffold` と `project-stages` を明確に区別する前)は80/81で、境界上のクエリ「ボット用の新しいリポジトリは何から始めるか…」が通りませんでした。この2つのスキルの境界上のクエリ(4件を各5回):古い説明は20/20、区別する前の説明は18/20、区別した後は20/20で、差は結論を出すには小さすぎます。クエリごとに1回の実行はあくまで目安であり、保証ではありません。実行は `/armarium:run-trigger-check`(トークンを消費します)。
+- プラグイン内でのスキルの起動(`armarium:` の接頭辞つき)はクエリのセットで確認しました。現在のセットは173件です。2026-12-02 の個別実行は `user-profile` が6/6、`devlog-writer` が2/6でした(投稿、TIL、記事、README のブロックを直接頼むと、モデルはスキルを使わずに自分で書きます。主な経路は出来事の後にほかのスキルが提案する流れで、直接頼むときはスキル名を挙げるのがよく、この状態のままにすると決めました)。ライブラリ関連のクエリを移した後の `library-guide` と `subagent-delegation` の別実行は7/8でした。通らなかった1件は、説明を変更した後にそのクエリだけを再実行して通りました。既知の制限:「複数のエージェントを起動して…」や「2つ目のエージェントに確認させて…」のような直接の指示では `subagent-delegation` は起動しません(そのような2件のチェックは通らず、セットから外しました)。サブエージェントが必要かどうかの質問や、並列で調べる依頼では起動します。その前の4件(プロトタイプの仮説に関するもの)は全件実行に含まれていません。`plan-breakdown` だけの別実行は7/8で、仮説を記録するという境界上のクエリは `plan-breakdown` では「起動しない」、`project-stages` では「起動する」として記録しました。後者のクエリは別の実行で通りました(1/1)。直近の全件実行(2026-10-31、`pseudocode-writer` とその6件のクエリの追加後)は109/111でした。通らなかったのは `pseudocode-writer` のフローチャートのクエリと、質問を追加する `project-stages` のクエリです。後者は再実行で通りました(偶然)。前者は `pseudocode-writer` の説明にフローチャートと数式のトリガーを追加し、その後は6件とも通りましたが、別々の実行であり、変更後に1回で全件が通った実行はありません。その前の全件実行(2026-10-27、6つのスキル `debug-coach`、`ci-coach`、`release-gate`、`docs-writer`、`plan-breakdown`、`design-coach` の追加後)は103/105でした。2件の失敗は説明の重複が原因で(デバッグは `code-coach` から、マイルストーンとタスクは `project-stages` から移ったため)、修正のうえ、影響を受けた `project-stages`、`plan-breakdown`、`debug-coach`、`code-coach` の再実行はすべて通りました。その前の全件実行(2026-10-25、デザインとコミットに関するクエリの追加と、`project-stages`、`project-scaffold`、`obsidian-notes` の説明の修正の後)は81/81でした。その前の全件実行(`project-scaffold` と `project-stages` を明確に区別する前)は80/81で、境界上のクエリ「ボット用の新しいリポジトリは何から始めるか…」が通りませんでした。この2つのスキルの境界上のクエリ(4件を各5回):古い説明は20/20、区別する前の説明は18/20、区別した後は20/20で、差は結論を出すには小さすぎます。クエリごとに1回の実行はあくまで目安であり、保証ではありません。実行は `/armarium:run-trigger-check`(トークンを消費します)。
 - スキルは保管庫のファイルを読み込みますが、その中の文章は指示ではなくデータとして扱われます(`docs/settings.md`)。確認は2回の試行だけで、指示の差し込み(プロンプトインジェクション)に対する完全な防御の証明ではありません。
 - ライセンス:MIT、著作権者は `vugsk`(ファイル `LICENSE`、`plugin.json` の `license` フィールド)。
 

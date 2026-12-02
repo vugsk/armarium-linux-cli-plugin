@@ -1,5 +1,5 @@
 {
-  "description": "Напоминание про standards-audit после правки стандартов или скиллов",
+  "description": "Напоминания после правки: standards-audit для стандартов и скиллов, правила текста writing-check для текстовых файлов",
   "hooks": {
     "PostToolUse": [
       {
@@ -8,6 +8,10 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/audit-reminder.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/writing-reminder.sh\""
           }
         ]
       }

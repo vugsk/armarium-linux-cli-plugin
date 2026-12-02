@@ -768,5 +768,100 @@
     "skill": "math-coach",
     "should_trigger": true,
     "query": "как проверить порядок сходимости численного метода и что такое жёсткая система"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": true,
+    "query": "проверь источники в этой заметке: открываются ли ссылки и правильные ли там ISBN"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": true,
+    "query": "существует ли статья с DOI 10.1109/PROC.1967.6033 и про что она на самом деле"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": true,
+    "query": "проверь, подтверждают ли источники этот абзац из моей заметки: «Закон Ома описан в статье https://doi.org/10.1109/PROC.1967.6033 и в книге Ома 1827 года Die galvanische Kette, mathematisch bearbeitet». Скажи, что в источниках на самом деле"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": true,
+    "query": "какие штампы нейросетей и канцелярит ты не должен писать в моих заметках, по тому эссе википедии про признаки сгенерированного текста"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": false,
+    "query": "проверь зависимости моего проекта на уязвимости и CVE"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": false,
+    "query": "разложи заметки проекта по папкам и сделай чертёж в excalidraw"
+  },
+  {
+    "skill": "writing-check",
+    "should_trigger": false,
+    "query": "перепиши мой абзац, чтобы он звучал по-человечески, а не как текст нейросети"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": true,
+    "query": "веху 3 закрыл, напиши черновик поста о ней для твиттера"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": true,
+    "query": "гипотеза Г-2 подтвердилась, сделай короткую TIL-заметку про это и переведи на английский"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": true,
+    "query": "проект выпущен, собери итоговую статью по всей серии девлогов"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": true,
+    "query": "напиши для README спокойный блок Maintenance & Feedback: проект личный, уведомления смотрю раз в месяц"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": false,
+    "query": "подведём итоги проекта: что получилось, что нет, чему научился"
+  },
+  {
+    "skill": "devlog-writer",
+    "should_trigger": false,
+    "query": "напиши документацию по командам моей утилиты в docs/"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": true,
+    "query": "заполни мой профиль: какие языки я знаю и чем занимался, чтобы задачи разбивались под меня"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": true,
+    "query": "я наконец разобрался с async в Rust, отметь это в моём профиле"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": true,
+    "query": "поменяй мой уровень в C++ на уверенный"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": true,
+    "query": "обнови профиль: начал заниматься прошивками для STM32"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": false,
+    "query": "раскрой задачи вехи 2, я раньше не работал с D-Bus"
+  },
+  {
+    "skill": "user-profile",
+    "should_trigger": false,
+    "query": "настрой armarium, у меня нет файла настроек"
   }
 ]
